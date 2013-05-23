@@ -9,3 +9,7 @@ Welcome to the Van Helsing game research wiki!
 - backup\*.sav - Backup of old saves.
 - common\storage.sav - Storage/Chest?
 - achievements.sav
+
+## Saves (and such) inside repo (for research)
+- bookmarks.hbk - Bookmarks for Hex Workshop. Use with ``TestCrve_orig.sav`` to locate interesting values.
+- TestCrve_orig.sav - The original (well, almost original) save. Revert ``TestCrve.sav`` to this one when needed.
