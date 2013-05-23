@@ -6,7 +6,7 @@ Open the file in a hex editor and search for the text string "VanHelsing_x64".
 In the editor, change "64" into "86".
 
 ## Debugging and patching code
-Again, target is `VanHelsing.exe`. Kind of pointless but who cares? :)
+Again, target is `VanHelsing.exe`. Kind of pointless but who cares about that? :)
 
 Search for references to text string "VanHelsing_x64".
 ### Code
