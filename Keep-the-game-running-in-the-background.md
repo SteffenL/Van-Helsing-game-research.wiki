@@ -28,9 +28,9 @@ Explanation: `(uMsg == WM_ACTIVATEAPP) && (wParam == FALSE)`
 ```
 CPU Disasm
 Address   Hex dump                   Command                                           Comments
-016D66A2      8B75 10                mov     esi, dword ptr ss:[ebp+10]                ; wParam, case 1C of switch VanHelsing_x86.16D6657
+016D66A2      8B75 10                mov     esi, dword ptr ss:[ebp+10]                ; bWasActivated = wParam, case 1C of switch VanHelsing_x86.16D6657
 016D66A5      83FE 01                cmp     esi, 1
-016D66A8      75 26                  jne     short 016D66D0                            ; Window was deactivated?
+016D66A8      75 26                  jne     short 016D66D0                            ; !bWasActivated?
 016D66AA      803D 1468A401 00       cmp     byte ptr ds:[1A46814], 0
 016D66B1      74 6C                  je      short 016D671F
 ```
@@ -49,16 +49,15 @@ Address   Hex dump                   Command                                    
 ```
 CPU Disasm
 Address   Hex dump                   Command                                           Comments
-01904EB9    3E:807D 10 00            cmp     byte ptr ds:[ebp+10], 0
-01904EBE    75 09                    jne     short 01904EC9
-01904EC0    8B14E4                   mov     edx, dword ptr ss:[esp]
-01904EC3    8B52 05                  mov     edx, dword ptr ds:[edx+5]
-01904EC6    C602 01                  mov     byte ptr ds:[edx], 1
-01904EC9    BE 01000000              mov     esi, 1
-01904ECE    83FE 01                  cmp     esi, 1
-01904ED1    C3                       retn
-01904ED2    8B75 10                  mov     esi, dword ptr ss:[ebp+10]
-01904ED5    83FE 01                  cmp     esi, 1
-01904ED8    C3                       retn
-
+01904EB9      3E:807D 10 00          cmp     byte ptr ds:[ebp+10], 0                   ; bWasActivated (wParam)
+01904EBE      75 09                  jne     short 01904EC9                            ; Window activated?
+01904EC0      8B14E4                 mov     edx, dword ptr ss:[esp]                   ; Get return address
+01904EC3      8B52 05                mov     edx, dword ptr ds:[edx+5]                 ; bIsActive (or something)
+01904EC6      C602 01                mov     byte ptr ds:[edx], 1                      ; bIsActive = true
+01904EC9      BE 01000000            mov     esi, 1                                    ; bWasActivated = true (let's say window was activated)
+01904ECE      83FE 01                cmp     esi, 1
+01904ED1      C3                     retn
+01904ED2      8B75 10                mov     esi, dword ptr ss:[ebp+10]                ; Original code: bWasActivated = wParam
+01904ED5      83FE 01                cmp     esi, 1
+01904ED8      C3                     retn
 ```
