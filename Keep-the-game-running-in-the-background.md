@@ -35,10 +35,18 @@ Address   Hex dump                 Command                                      
 006866B1      74 6C                je      short 0068671F
 ```
 
-### Patch
+### Patch memory
 ```
 CPU Disasm
 Address   Hex dump                 Command                                      Comments
 006866A2      C605 14689F00 01     mov     byte ptr ds:[9F6814], 1
 006866A9      90                   nop
+```
+
+### Patch exe
+```
+File D:\Program Files (x86)\Steam\steamapps\common\The Incredible Adventures of Van Helsing\VanHelsing_x86_patched.exe
+Address   Hex dump          Command                                  Comments
+00515AA2   C605 14689F00 01 mov     byte ptr ds:[9F6814], 1
+00515AA9   90               nop
 ```
