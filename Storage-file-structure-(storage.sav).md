@@ -26,7 +26,7 @@ Files begin with the following.
 
 ```
 char Magic[5] // "C2AR\\0"
-uint v1 // 0x2CB
+uint v1
 uint v2
 char v4
 uint Item count
