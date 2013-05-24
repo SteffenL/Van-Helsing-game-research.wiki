@@ -31,6 +31,8 @@ Address   Hex dump                 Command                                      
 006866A2      8B75 10              mov     esi, dword ptr ss:[ebp+10]           ; wParam, case 1C of switch VanHelsing_x86.686657
 006866A5      83FE 01              cmp     esi, 1
 006866A8      75 26                jne     short 006866D0                       ; Window was deactivated?
+006866AA      803D 14689F00 00     cmp     byte ptr ds:[9F6814], 0
+006866B1      74 6C                je      short 0068671F
 ```
 
 Patch:
