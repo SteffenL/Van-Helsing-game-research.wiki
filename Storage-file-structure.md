@@ -3,3 +3,52 @@ File: storage.sav
 The goal is to figure out how storage data is saved so that one can reliably mod the file.
 
 The samples in the repo have a single item in the storage so that we can map the values for each type of item. Hex Workshop bookmarks available as well.
+
+## General structure
+
+Files begin with the following.
+
+```
+char Magic[5] // "C2AR\\0"
+uint v1 // 0x2CB
+uint v2
+char v4
+uint Item count
+uint Bag/Backpack #
+uint Slot #
+uint Item ID
+```
+The meaning of the next values depend on the item type.
+
+## Item-specific structures
+
+### Armor (Quality armor in the sample)
+
+```
+uint Defense (points); game seems to round the value
+uint Essence capacity; max 50
+uint Quantity
+uint Count; not sure what the following does
+char v5[Count]
+uint Quality
+uint Rarity
+char v6[8]; Setting any of these bytes to 1 crashes the game
+bool IsIdentified
+char v7
+char v8[4]; Setting any of these bytes to 1 crashes the game
+```
+
+## Enums
+
+### Item rarity
+- 0: normal
+- 1: magic
+- 2: rare
+- 3: epic
+- 4: set
+- 5: random
+
+### Item quality
+- 0: normal
+- 1: cracked
+- 2: masterwork
