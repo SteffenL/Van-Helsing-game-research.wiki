@@ -1,5 +1,3 @@
-(WORK IN PROGRESS)
-
 Keep the game "The Incredible Adventures of Van Helsing" running in the background if you want to!
 
 If you run the game in windowed mode, the main window will be hidden when you switch to another window.
@@ -29,26 +27,38 @@ Explanation: `(uMsg == WM_ACTIVATEAPP) && (wParam == FALSE)`
 
 ```
 CPU Disasm
-Address   Hex dump                 Command                                      Comments
-006866A2      8B75 10              mov     esi, dword ptr ss:[ebp+10]           ; wParam, case 1C of switch VanHelsing_x86.686657
-006866A5      83FE 01              cmp     esi, 1
-006866A8      75 26                jne     short 006866D0                       ; Window was deactivated?
-006866AA      803D 14689F00 00     cmp     byte ptr ds:[9F6814], 0
-006866B1      74 6C                je      short 0068671F
+Address   Hex dump                   Command                                           Comments
+016D66A2      8B75 10                mov     esi, dword ptr ss:[ebp+10]                ; wParam, case 1C of switch VanHelsing_x86.16D6657
+016D66A5      83FE 01                cmp     esi, 1
+016D66A8      75 26                  jne     short 016D66D0                            ; Window was deactivated?
+016D66AA      803D 1468A401 00       cmp     byte ptr ds:[1A46814], 0
+016D66B1      74 6C                  je      short 016D671F
 ```
 
-### Patch memory
+### Patch
+We need a code cave for this.
+
 ```
 CPU Disasm
-Address   Hex dump                 Command                                      Comments
-006866A2      C605 14689F00 01     mov     byte ptr ds:[9F6814], 1
-006866A9      90                   nop
+Address   Hex dump                   Command                                           Comments
+016D66A2    E8 12E82200              call    cave
+016D66A7    90                       nop
 ```
 
-### Patch exe
+### Cave
 ```
-File D:\Program Files (x86)\Steam\steamapps\common\The Incredible Adventures of Van Helsing\VanHelsing_x86.exe
-Address   Hex dump          Command                                  Comments
-00515AA2   C605 14689F00 01 mov     byte ptr ds:[9F6814], 1
-00515AA9   90               nop
+CPU Disasm
+Address   Hex dump                   Command                                           Comments
+01904EB9    3E:807D 10 00            cmp     byte ptr ds:[ebp+10], 0
+01904EBE    75 09                    jne     short 01904EC9
+01904EC0    8B14E4                   mov     edx, dword ptr ss:[esp]
+01904EC3    8B52 05                  mov     edx, dword ptr ds:[edx+5]
+01904EC6    C602 01                  mov     byte ptr ds:[edx], 1
+01904EC9    BE 01000000              mov     esi, 1
+01904ECE    83FE 01                  cmp     esi, 1
+01904ED1    C3                       retn
+01904ED2    8B75 10                  mov     esi, dword ptr ss:[ebp+10]
+01904ED5    83FE 01                  cmp     esi, 1
+01904ED8    C3                       retn
+
 ```
