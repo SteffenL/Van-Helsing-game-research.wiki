@@ -4,6 +4,21 @@ The goal is to figure out how storage data is saved so that one can reliably mod
 
 The samples in the repo have a single item in the storage so that we can map the values for each type of item. Hex Workshop bookmarks available as well.
 
+## Enums
+
+### Item rarity
+- 0: normal
+- 1: magic
+- 2: rare
+- 3: epic
+- 4: set
+- 5: random
+
+### Item quality
+- 0: normal
+- 1: cracked
+- 2: masterwork
+
 ## General structure
 
 Files begin with the following.
@@ -37,18 +52,3 @@ bool IsIdentified
 char v7
 char v8[4]; Setting any of these bytes to 1 crashes the game
 ```
-
-## Enums
-
-### Item rarity
-- 0: normal
-- 1: magic
-- 2: rare
-- 3: epic
-- 4: set
-- 5: random
-
-### Item quality
-- 0: normal
-- 1: cracked
-- 2: masterwork
