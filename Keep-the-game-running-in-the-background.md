@@ -17,12 +17,15 @@ Explanation: `(uMsg == WM_ACTIVATEAPP) && (wParam == FALSE)`
 ```
 CPU Disasm
 Address   Hex dump                 Command                                      Comments
-006866A2      8B75 10              mov     esi, dword ptr ss:[ebp+10]           ; Case 1C of switch VanHelsing_x86.686657
+006866A2      8B75 10              mov     esi, dword ptr ss:[ebp+10]           ; wParam, case 1C of switch VanHelsing_x86.686657
 006866A5      83FE 01              cmp     esi, 1
-006866A8      75 26                jne     short 006866D0
-; ...
-; Hides the window; however, 
-00686716      6A 06                push    6                                    ;  Show = SW_MINIMIZE
-00686718      50                   push    eax                                  ;  hWnd => [158C6A4] = 0009003E, class = CORETECH2, text = The Incredible Adventures of Van Helsing
-00686719      FF15 00538B00        call    dword ptr ds:[<&USER32.ShowWindow>]  ;  USER32.ShowWindow
+006866A8      75 26                jne     short 006866D0                       ; Window was deactivated?
+```
+
+Patch:
+```
+CPU Disasm
+Address   Hex dump                 Command                                      Comments
+006866A8      90                   nop                                          ; Let's say the window was activated
+006866A9      90                   nop
 ```
