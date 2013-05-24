@@ -1,5 +1,3 @@
-(WORK IN PROGRESS)
-
 If you run the game in windowed mode, the main window will be hidden when you switch to another window.
 
 ## Patching code
@@ -26,6 +24,6 @@ Patch:
 ```
 CPU Disasm
 Address   Hex dump                 Command                                      Comments
-006866A8      90                   nop                                          ; Let's say the window was activated
+006866A2      C605 14689F00 01     mov     byte ptr ds:[9F6814], 1
 006866A9      90                   nop
 ```
