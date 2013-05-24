@@ -2,6 +2,10 @@ The goal is to figure out how storage data is saved so that one can reliably mod
 
 The samples in the repo have a single item in the storage so that we can map the values for each type of item. Hex Workshop bookmarks available as well.
 
+## Item slot orders
+![Equipped items](https://raw.github.com/SteffenL/Van-Helsing-game-research/master/Inventory%20slots.jpg)
+![Storage slots](https://raw.github.com/SteffenL/Van-Helsing-game-research/master/Storage%20slots.jpg)
+
 ## Enums
 
 ### Item rarity
@@ -18,7 +22,6 @@ The samples in the repo have a single item in the storage so that we can map the
 - 2: masterwork
 
 ## General structure
-
 Files begin with the following.
 
 ```
