@@ -8,10 +8,21 @@ Window title: `The Incredible Adventures of Van Helsing`.
 Class: `CORETECH2`.
 
 ### Find code
-Attach to target: `VanHelsing_86.exe`.
+```
+Executable modules, item 0
+  Base = 00170000 (main)
+  Size = 01499000 (21598208.)
+  Entry = 00802E8E
+  Name = VanHelsing_x86
+  Type =
+  File version = 1, 0, 0, 1
+  Static links = ADVAPI32, d3d9, d3dx9_43, GDI32, KERNEL32, ole32, PhysXCooking, PhysXLoader, SHELL32, steam_api, USER32, VERSION, WINMM, WMVCore, WS2_32, XINPUT1_3
+  Path = D:\Program Files (x86)\Steam\steamapps\common\The Incredible Adventures of Van Helsing\VanHelsing_x86.exe
+```
 
 Conditional breakpoint on the [`WindowProc`](http://msdn.microsoft.com/en-us/library/windows/desktop/ms633573(v=vs.85\).aspx): `(dword [esp+8] == 1c) && (dword [esp+c] == 0)`  
 Explanation: `(uMsg == WM_ACTIVATEAPP) && (wParam == FALSE)`
+
 ```
 CPU Disasm
 Address   Hex dump                 Command                                      Comments
