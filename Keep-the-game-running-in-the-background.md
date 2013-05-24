@@ -45,7 +45,7 @@ Address   Hex dump                 Command                                      
 
 ### Patch exe
 ```
-File D:\Program Files (x86)\Steam\steamapps\common\The Incredible Adventures of Van Helsing\VanHelsing_x86_patched.exe
+File D:\Program Files (x86)\Steam\steamapps\common\The Incredible Adventures of Van Helsing\VanHelsing_x86.exe
 Address   Hex dump          Command                                  Comments
 00515AA2   C605 14689F00 01 mov     byte ptr ds:[9F6814], 1
 00515AA9   90               nop
