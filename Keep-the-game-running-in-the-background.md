@@ -1,3 +1,5 @@
+Keep the game "The Incredible Adventures of Van Helsing" running in the background if you want to!
+
 If you run the game in windowed mode, the main window will be hidden when you switch to another window.
 
 ## Patching code
