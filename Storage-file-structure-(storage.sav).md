@@ -28,7 +28,7 @@ Files begin with the following.
 char Magic[5] // "C2AR\\0"
 uint v1
 uint v2
-char v4
+char v3
 uint Item count
 uint Bag/Backpack #
 uint Slot #
@@ -45,11 +45,27 @@ uint Defense (points); game seems to round the value
 uint Essence capacity; max 50
 uint Quantity
 uint Count; not sure what the following does
-char v5[Count]
+char v1[8][Count]
 uint Quality
 uint Rarity
-char v6[8]; Setting any of these bytes to 1 crashes the game
+char v2[8]; Setting any of these bytes to 1 crashes the game
 bool IsIdentified
-char v7
-char v8[4]; Setting any of these bytes to 1 crashes the game
+char v3
+char v4[4]; Setting any of these bytes to 1 crashes the game
+```
+
+### Essence (Vigorous essence in the sample)
+```
+uint v1
+uint Essence cost
+uint Quantity
+char v2[4]; Setting any of these bytes to 1 crashes the game
+uint Quality
+uint Rarity
+uint Count; not sure what the following does
+char v3[28][Count]
+char v4[4]; Setting any of these bytes to 1 crashes the game
+bool IsIdentified
+char v5
+char v6[4]; Setting any of these bytes to 1 crashes the game
 ```
