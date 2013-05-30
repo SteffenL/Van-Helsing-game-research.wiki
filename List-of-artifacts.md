@@ -1,4 +1,4 @@
-This list includes the internal name of items and their ID.
+A list of all of the artifacts in the game.
 
 ```
 ID          Name
