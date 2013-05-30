@@ -1,5 +1,7 @@
 A list of all of the enchantments in the game.
 
+**Note:** The generated IDs have not been confirmed to be correct yet. I simply assume that the algorithm is the same as for artifacts.
+
 ```
 ID          Name
 0xc02953e1  TrophyLuck
