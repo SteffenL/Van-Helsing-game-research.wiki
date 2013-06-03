@@ -1,4 +1,4 @@
-A list of all of the enchantments in the game.
+A list of all of the enchantments and their IDs in the game.
 
 ```
 ID          Name
