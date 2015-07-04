@@ -5,5 +5,5 @@ The samples in the repo have a single item in the storage so that we can map the
 Please see the source code for details about enums, structures, etc.
 
 ## Item slot orders
-![Equipped items](https://raw.github.com/SteffenL/Van-Helsing-game-research/master/Inventory%20slots.jpg)
-![Storage slots](https://raw.github.com/SteffenL/Van-Helsing-game-research/master/Storage%20slots.jpg)
+![Equipped items](https://raw.github.com/SteffenL/Van-Helsing-game-research/master/Doc/Developers/Inventory%20slots.jpg)
+![Storage slots](https://raw.github.com/SteffenL/Van-Helsing-game-research/master/Doc/Developers/Storage%20slots.jpg)
