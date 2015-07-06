@@ -15,7 +15,7 @@ File: Cfg\Artifact\enchantments.cfg
 
 In the save-data, we have:
 * `ValueIndex` – An index in the mentioned arrays. Possible range: 0 to length of array minus 1.
-* `Scale` – A percentage that scales the value between the minimum and maximum value. Possible range: 0.0 to 1.0.
+* `Scale` – Scales the value between the minimum and maximum value. Possible range: 0.0 to 1.0.
 
 ## Formula
 
