@@ -21,7 +21,7 @@ In the save-data, we have:
 
     MinValue = MinValue[ValueIndex]
     MaxValue = MaxValue[ValueIndex]
-    Value = round(MinValue + (MaxValue - MinValue) * Scale))
+    Value = round(MinValue + (MaxValue - MinValue) * Scale)
 
 ## Notes
 
