@@ -30,7 +30,7 @@ When only a minimum value is specified for the item:
     MinValue = MinValue[ValueIndex]
     Value = MinValue
 
-### Per level
+### Per character level
 
     ValuePerLevel = Use the formula above.
     Value = ValuePerLevel * CharacterLevel
