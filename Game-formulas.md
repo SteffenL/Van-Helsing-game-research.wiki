@@ -19,10 +19,23 @@ In the save-data, we have:
 
 ## Formula
 
+When a minimum and maximum value is specified for the item:
+
     MinValue = MinValue[ValueIndex]
     MaxValue = MaxValue[ValueIndex]
     Value = ceil(MinValue + (MaxValue - MinValue) * Scale - 0.5)
 
+When only a minimum value is specified for the item:
+
+    MinValue = MinValue[ValueIndex]
+    Value = MinValue
+
+### Per level
+
+    ValuePerLevel = Use the formula above.
+    Value = ValuePerLevel * CharacterLevel
+
 ## Notes
 
-As of game version 1.4.1, a bounds check is apparently not done for `ValueIndex`, so quite interesting values can be achieved by exceeding the index bounds.
+* The character level is not available in the storage save-data.
+* As of game version 1.4.1, a bounds check is apparently not done for `ValueIndex`, so quite interesting values can be achieved by exceeding the index bounds.
