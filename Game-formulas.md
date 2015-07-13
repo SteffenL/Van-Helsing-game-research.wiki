@@ -38,4 +38,4 @@ When only a minimum value is specified for the item:
 ## Notes
 
 * The character level is not available in the storage save-data.
-* As of game version 1.4.1, a bounds check is apparently not done for `ValueIndex`, so quite interesting values can be achieved by exceeding the index bounds.
+* As of game version 1.4.1, `ValueIndex` is not checked against the bounds of the arrays, so quite interesting values can be achieved by exceeding the array bounds.
